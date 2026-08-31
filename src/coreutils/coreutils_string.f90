@@ -10,11 +10,64 @@ module coreutils__string
   public :: flagmaker
   public :: to_upper, to_lower, to_camel_case
   public :: strip_null
+  public :: to_string
   public:: count_occ
 
 
+  interface to_string
+     module procedure int_to_string
+     module procedure real_to_string
+  end interface to_string
+
 
 contains
+
+!###############################################################################
+  function int_to_string(int) result(str)
+    !! Convert an integer to a string.
+    implicit none
+
+    ! Arguments
+    integer, intent(in) :: int
+    !! Integer to be converted to string.
+    character(len=:), allocatable :: str
+    !! Resulting string.
+
+    ! Local variables
+    integer :: len_int
+    !! Length of the integer when converted to string.
+
+    write(len_int, '(I0)') int  ! Get the length of the integer as a string
+    allocate(character(len=len_int) :: str)
+    write(str, '(I0)') int  ! Convert the integer to string
+
+  end function int_to_string
+!-------------------------------------------------------------------------------
+  function real_to_string(real, precision) result(str)
+    !! Convert a real number to a string.
+    implicit none
+
+    ! Arguments
+    real(real32), intent(in) :: real
+    !! Real number to be converted to string.
+    character(len=:), allocatable :: str
+    !! Resulting string.
+    integer, optional, intent(in) :: precision
+    !! Optional. Number of decimal places for the conversion.
+
+    ! Local variables
+    integer :: len_real
+    !! Length of the real number when converted to string.
+    character(len=20) :: fmt
+    !! Format string for the conversion.
+
+    fmt = '(F0.' // trim(adjustl(to_string(precision))) // ')'
+    write(len_real, fmt) real  ! Get the length of the real as a string
+    allocate(character(len=len_real) :: str)
+    write(str, fmt) real  ! Convert the real number to string
+
+  end function real_to_string
+!###############################################################################
 
 !###############################################################################
   pure function icount(line,fs) result(items)
