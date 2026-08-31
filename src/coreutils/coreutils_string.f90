@@ -34,12 +34,11 @@ contains
     !! Resulting string.
 
     ! Local variables
-    integer :: len_int
-    !! Length of the integer when converted to string.
+    character(len=64) :: temp
+    !! Temporary string to hold the integer representation.
 
-    write(len_int, '(I0)') int  ! Get the length of the integer as a string
-    allocate(character(len=len_int) :: str)
-    write(str, '(I0)') int  ! Convert the integer to string
+    write(temp, '(I0)') int
+    str = trim(adjustl(temp))
 
   end function int_to_string
 !-------------------------------------------------------------------------------
@@ -60,11 +59,12 @@ contains
     !! Length of the real number when converted to string.
     character(len=20) :: fmt
     !! Format string for the conversion.
+    character(len=64) :: temp
+    !! Temporary string to hold the real number representation.
 
     fmt = '(F0.' // trim(adjustl(to_string(precision))) // ')'
-    write(len_real, fmt) real  ! Get the length of the real as a string
-    allocate(character(len=len_real) :: str)
-    write(str, fmt) real  ! Convert the real number to string
+    write(temp, fmt) real
+    str = trim(adjustl(temp))
 
   end function real_to_string
 !###############################################################################
