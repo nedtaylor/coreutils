@@ -61,8 +61,15 @@ contains
     !! Format string for the conversion.
     character(len=64) :: temp
     !! Temporary string to hold the real number representation.
+    integer :: precision_
 
-    fmt = '(F0.' // trim(adjustl(to_string(precision))) // ')'
+    if(present(precision)) then
+       precision_ = precision
+    else
+       precision_ = 6  ! Default precision if not provided
+    end if
+
+    write(fmt, '("(F0.", I0, ")")') precision
     write(temp, fmt) real
     str = trim(adjustl(temp))
 
