@@ -69,7 +69,7 @@ contains
        precision_ = 6  ! Default precision if not provided
     end if
 
-    write(fmt, '("(F0.", I0, ")")') precision
+    write(fmt, '("(F0.", I0, ")")') precision_
     write(temp, fmt) real
     str = trim(adjustl(temp))
 
