@@ -22,6 +22,8 @@ module coreutils
   use coreutils__error, only: stop_program, print_warning, test_error_handling, &
        suppress_warnings
 
+  use coreutils__env, only: get_env_int
+
   implicit none
 
   public
