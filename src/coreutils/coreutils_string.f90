@@ -76,6 +76,7 @@ contains
   end function real_to_string
 !###############################################################################
 
+
 !###############################################################################
   pure function icount(line,fs) result(items)
     !! Count the number of fields separated by specified delimiter.
