@@ -1,9 +1,9 @@
 name = "coreutils"
-version = "0.1.0"
+version = "0.2.0"
 license = "license"
 author = "Ned Thaddeus Taylor"
 maintainer = "n.t.taylor@exeter.ac.uk"
-copyright = "Copyright 2025, coreutils contributors"
+copyright = "Copyright 2026, coreutils contributors"
 
 [preprocess]
 [preprocess.cpp]
