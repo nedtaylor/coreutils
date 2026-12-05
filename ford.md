@@ -1,5 +1,5 @@
 project:
-summary: A Fortran library for graph structures
+summary: A Fortran library for core utilities, including linear algebra, geometry, and error handling
 src_dir: ./src
 output_dir: doc/html
 preprocess: false
