@@ -1,4 +1,5 @@
 program test_geom
+  use, intrinsic :: iso_fortran_env, only: error_unit
   use coreutils, only: real32, pi, test_error_handling
   use coreutils__geom
   implicit none
@@ -22,7 +23,7 @@ program test_geom
   if(success)then
      write(*,*) 'test_geom passed all tests'
   else
-     write(0,*) 'test_geom failed one or more tests'
+     write(error_unit,*) 'test_geom failed one or more tests'
      stop 1
   end if
 
@@ -105,7 +106,7 @@ contains
     real(real32), intent(in) :: tol
 
     if( abs(actual - expected) .gt. tol ) then
-       write(0,*) "Test failed: ", message
+       write(error_unit,*) "Test failed: ", message
        success = .false.
     end if
   end subroutine assert_almost_equal_scalar

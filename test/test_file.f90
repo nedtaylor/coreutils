@@ -1,4 +1,5 @@
 program test_file
+  use, intrinsic :: iso_fortran_env, only: error_unit
   use coreutils__file
   implicit none
 
@@ -16,7 +17,7 @@ program test_file
   if(success)then
      write(*,*) 'test_file passed all tests'
   else
-     write(0,*) 'test_file failed one or more tests'
+     write(error_unit,*) 'test_file failed one or more tests'
      stop 1
   end if
 
@@ -81,7 +82,7 @@ contains
     character(len=*), intent(in) :: message
     logical, intent(inout) :: success
     if (.not. condition) then
-       write(0,*) "Test failed: ", message
+       write(error_unit,*) "Test failed: ", message
        success = .false.
     end if
   end subroutine assert

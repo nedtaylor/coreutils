@@ -1,4 +1,5 @@
 program test_array
+  use, intrinsic :: iso_fortran_env, only: error_unit
   use coreutils__const, only: real32
   use coreutils__array
   implicit none
@@ -25,7 +26,7 @@ program test_array
   if(success)then
      write(*,*) 'test_array passed all tests'
   else
-     write(0,*) 'test_array failed one or more tests'
+     write(error_unit,*) 'test_array failed one or more tests'
      stop 1
   end if
 
@@ -288,7 +289,7 @@ contains
     character(len=*), intent(in) :: message
     logical, intent(inout) :: success
     if (.not. condition) then
-       write(0,*) "Test failed: ", message
+       write(error_unit,*) "Test failed: ", message
        success = .false.
     end if
   end subroutine assert

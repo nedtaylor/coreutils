@@ -1,4 +1,5 @@
 program test_string
+  use, intrinsic :: iso_fortran_env, only: error_unit
   use coreutils__string
   implicit none
 
@@ -31,6 +32,8 @@ program test_string
   call test_to_lower(success)
   call test_strip_null(success)
 
+  call test_to_string(success)
+
 
 !-------------------------------------------------------------------------------
 ! check for any failed tests
@@ -39,7 +42,7 @@ program test_string
   if(success)then
      write(*,*) 'test_string passed all tests'
   else
-     write(0,*) 'test_string failed one or more tests'
+     write(error_unit,*) 'test_string failed one or more tests'
      stop 1
   end if
 
@@ -53,9 +56,9 @@ contains
     character(*), intent(in) :: expected
 
     if(actual .ne. expected) then
-       write(0,*) "Error: Strings are not equal."
-       write(0,*) "Actual: ", actual
-       write(0,*) "Expected: ", expected
+       write(error_unit,*) "Error: Strings are not equal."
+       write(error_unit,*) "Actual: ", actual
+       write(error_unit,*) "Expected: ", expected
        success = .false.
     end if
   end subroutine check_strings
@@ -72,11 +75,11 @@ contains
     actual = Icount(full_line, tmpchar)
 
     if(actual .ne. expected) then
-       write(0,*) "Error: Word counts are not equal."
-       write(0,*) "Line: ", full_line
-       write(0,*) "Char: ", tmpchar
-       write(0,*) "Actual: ", actual
-       write(0,*) "Expected: ", expected
+       write(error_unit,*) "Error: Word counts are not equal."
+       write(error_unit,*) "Line: ", full_line
+       write(error_unit,*) "Char: ", tmpchar
+       write(error_unit,*) "Actual: ", actual
+       write(error_unit,*) "Expected: ", expected
        success = .false.
     end if
   end subroutine test_icount
@@ -117,6 +120,29 @@ contains
     call assert(trim(str) .eq. trim(expected_str), "strip_null failed", success)
   end subroutine test_strip_null
 
+  subroutine test_to_string(success)
+    implicit none
+    logical, intent(inout) :: success
+    integer :: int_val
+    real :: real_val
+    character(len=20) :: str
+
+    int_val = 42
+    str = to_string(int_val)
+    call assert(trim(str) .eq. "42", "to_string failed for integer", success)
+
+    real_val = 3.14
+    str = to_string(real_val)
+    call assert(trim(str) .eq. "3.140000", "to_string failed for real", success)
+
+    ! test precision for real numbers
+    real_val = 1.23456789
+    str = to_string(real_val, 3)
+    call assert(trim(str) .eq. "1.235", "to_string failed for real with precision", &
+         success)
+
+  end subroutine test_to_string
+
 !###############################################################################
 
   subroutine assert(condition, message, success)
@@ -125,7 +151,7 @@ contains
     character(len=*), intent(in) :: message
     logical, intent(inout) :: success
     if (.not. condition) then
-       write(0,*) "Test failed: ", message
+       write(error_unit,*) "Test failed: ", message
        success = .false.
     end if
   end subroutine assert

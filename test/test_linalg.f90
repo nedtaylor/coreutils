@@ -1,4 +1,5 @@
 program test_linalg
+  use, intrinsic :: iso_fortran_env, only: error_unit
   use coreutils, only: real32, pi, test_error_handling
   use coreutils__linalg
   use coreutils__linalg
@@ -21,7 +22,7 @@ program test_linalg
   if(success)then
      write(*,*) 'test_linalg passed all tests'
   else
-     write(0,*) 'test_linalg failed one or more tests'
+     write(error_unit,*) 'test_linalg failed one or more tests'
      stop 1
   end if
 
@@ -71,7 +72,9 @@ contains
           transposed_index = get_transposed_index([rows, cols], i + (j - 1) * rows)
           expected_index = (i - 1) * cols + j
           if(transposed_index .ne. expected_index) then
-             write(0,'("Test failed: get_transposed_index(", I0, ",", I0, ") = ", I0, " but expected ", I0)') i, j, transposed_index, expected_index
+             write(error_unit,'("Test failed: &
+                  &get_transposed_index(", I0, ",", I0, ") = ", I0, &
+                  &" but expected ", I0)') i, j, transposed_index, expected_index
              success = .false.
           end if
        end do
@@ -89,12 +92,12 @@ contains
     select rank(expected)
     rank(0)
        if( any( abs(actual - expected) .gt. tol ) ) then
-          write(0,*) "Test failed: ", message
+          write(error_unit,*) "Test failed: ", message
           success = .false.
        end if
     rank(1)
        if( any( abs(actual - expected) .gt. tol ) ) then
-          write(0,*) "Test failed: ", message
+          write(error_unit,*) "Test failed: ", message
           success = .false.
        end if
     end select
@@ -110,12 +113,12 @@ contains
     select rank(expected)
     rank(0)
        if( any( abs(actual - expected) .gt. tol ) ) then
-          write(0,*) "Test failed: ", message
+          write(error_unit,*) "Test failed: ", message
           success = .false.
        end if
     rank(2)
        if( any( abs(actual - expected) .gt. tol ) ) then
-          write(0,*) "Test failed: ", message
+          write(error_unit,*) "Test failed: ", message
           success = .false.
        end if
     end select

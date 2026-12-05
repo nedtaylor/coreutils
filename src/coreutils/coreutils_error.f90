@@ -3,6 +3,7 @@ module coreutils__error
   !!
   !! This module provides the expected procedure for stopping a program.
   !! If in testing mode, the stop can be suppressed.
+  use, intrinsic :: iso_fortran_env, only: error_unit
   implicit none
   logical :: test_error_handling = .false.
   logical :: suppress_warnings = .false.
@@ -37,7 +38,7 @@ contains
        block_stop_ = .false.
     end if
 
-    write(0,*) 'ERROR: ', trim(message)
+    write(error_unit,*) 'ERROR: ', trim(message)
     if(.not.block_stop_)then
        if(.not.test_error_handling) then
           stop exit_code_
@@ -54,7 +55,7 @@ contains
     character(len=*), intent(in) :: message
 
     if(.not.suppress_warnings) then
-       write(0,*) 'WARNING: ', trim(message)
+       write(error_unit,*) 'WARNING: ', trim(message)
     end if
   end subroutine print_warning
 !###############################################################################
