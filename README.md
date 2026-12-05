@@ -1,7 +1,8 @@
 [![MIT workflow](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/license/mit/ "View MIT license")
 [![Latest Release](https://img.shields.io/github/v/release/nedtaylor/coreutils?sort=semver)](https://github.com/nedtaylor/coreutils/releases "View on GitHub")
-[![FPM](https://img.shields.io/badge/fpm-0.12.0-purple)](https://github.com/fortran-lang/fpm "View Fortran Package Manager")
-[![GCC compatibility](https://img.shields.io/badge/gcc-15.1.0-green)](https://gcc.gnu.org/gcc-15/ "View GCC")
+[![FPM](https://img.shields.io/badge/fpm-0.12--0.14-purple)](https://github.com/fortran-lang/fpm "View Fortran Package Manager")
+[![GCC](https://img.shields.io/badge/gcc-15--16-green)](https://gcc.gnu.org/ "View GCC")
+[![Flang](https://img.shields.io/badge/flang-22-blue)](https://flang.llvm.org/ "View Flang")
 
 # coreutils
 
@@ -53,6 +54,10 @@ The library has the following dependencies
 
 The library has been developed and tested using the following compilers:
 - gfortran -- gcc 15.1.0
+- gfortran -- gcc 15.2.0
+- gfortran -- gcc 16.2.0
+- flang -- 22.1.1
+- flang -- 23.1.7
 
 
 ### Building with fpm
