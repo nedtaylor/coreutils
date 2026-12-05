@@ -3,7 +3,7 @@ version = "0.2.0"
 license = "license"
 author = "Ned Thaddeus Taylor"
 maintainer = "n.t.taylor@exeter.ac.uk"
-copyright = "Copyright 2026, coreutils contributors"
+copyright = "Copyright 2025-2026, coreutils contributors"
 
 [preprocess]
 [preprocess.cpp]
