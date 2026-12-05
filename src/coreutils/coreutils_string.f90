@@ -23,12 +23,12 @@ module coreutils__string
 contains
 
 !###############################################################################
-  function int_to_string(int) result(str)
+  function int_to_string(val) result(str)
     !! Convert an integer to a string.
     implicit none
 
     ! Arguments
-    integer, intent(in) :: int
+    integer, intent(in) :: val
     !! Integer to be converted to string.
     character(len=:), allocatable :: str
     !! Resulting string.
@@ -37,17 +37,17 @@ contains
     character(len=64) :: temp
     !! Temporary string to hold the integer representation.
 
-    write(temp, '(I0)') int
+    write(temp, '(I0)') val
     str = trim(adjustl(temp))
 
   end function int_to_string
 !-------------------------------------------------------------------------------
-  function real_to_string(real, precision) result(str)
+  function real_to_string(val, precision) result(str)
     !! Convert a real number to a string.
     implicit none
 
     ! Arguments
-    real(real32), intent(in) :: real
+    real(real32), intent(in) :: val
     !! Real number to be converted to string.
     character(len=:), allocatable :: str
     !! Resulting string.
@@ -55,8 +55,6 @@ contains
     !! Optional. Number of decimal places for the conversion.
 
     ! Local variables
-    integer :: len_real
-    !! Length of the real number when converted to string.
     character(len=20) :: fmt
     !! Format string for the conversion.
     character(len=64) :: temp
@@ -70,7 +68,7 @@ contains
     end if
 
     write(fmt, '("(F0.", I0, ")")') precision_
-    write(temp, fmt) real
+    write(temp, fmt) val
     str = trim(adjustl(temp))
 
   end function real_to_string

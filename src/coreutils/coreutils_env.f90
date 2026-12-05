@@ -8,7 +8,7 @@ module coreutils__env
 contains
 
 !###############################################################################
-  function get_env_int(name, default) result(value)
+  function get_env_int(name, default) result(val)
     !! Read the first integer from an environment variable.
     !!
     !! Returns `default` when the variable is unset, empty or does not contain
@@ -22,50 +22,29 @@ contains
     !! Name of the environment variable
     integer, intent(in) :: default
     !! Value returned when no integer is available
-    integer :: value
+    integer :: val
     !! Output
 
     ! Local variables
-    character(len=4096) :: text
+    character(len=:), allocatable :: text, s
     !! Text of the environment variable
-    integer :: status, i, n, first, last, sign
-    !! Status of the environment variable read, loop index, length of the
+    integer :: status, length
+    !! io status, length of the environment variable
 
-    value = default
-    text = ''
+
+    val = default
+    call get_environment_variable(name, length=length, status=status)
+    if(status /= 0) return
+    allocate(character(len=length) :: text)
     call get_environment_variable(name, text, status=status)
     if(status /= 0) return
 
-    text = adjustl(text)
-    n = len_trim(text)
-
-    sign = 1
-    first = 0
-    do i = 1, n
-       if(text(i:i) >= '0' .and. text(i:i) <= '9') then
-          if(first == 0) first = i
-       elseif(first > 0) then
-          exit
-       elseif(text(i:i) == '-') then
-          sign = -1
-       elseif(text(i:i) == '+') then
-          sign = 1
-       end if
-    end do
-    if(first == 0) return
-
-    last = first
-    do while(last < n)
-       if(text(last+1:last+1) < '0' .or. text(last+1:last+1) > '9') exit
-       last = last + 1
-    end do
-
-    read(text(first:last), *, iostat=status) value
+    s = adjustl(trim(text))
+    read(s, *, iostat=status) val
     if(status /= 0) then
-       value = default
+       val = default
        return
     end if
-    value = sign * value
 
   end function get_env_int
 !###############################################################################
