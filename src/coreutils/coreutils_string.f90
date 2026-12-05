@@ -60,12 +60,12 @@ contains
     character(len=64) :: temp
     !! Temporary string to hold the real number representation.
     integer :: precision_
+    !! Number of decimal places for the conversion.
 
-    if(present(precision)) then
-       precision_ = precision
-    else
-       precision_ = 6  ! Default precision if not provided
-    end if
+    precision_ = 6
+    if(present(precision)) precision_ = precision
+    if(precision_ < 0) precision_ = 0
+    if(precision_ > 15) precision_ = 15
 
     write(fmt, '("(F0.", I0, ")")') precision_
     write(temp, fmt) val

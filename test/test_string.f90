@@ -32,6 +32,8 @@ program test_string
   call test_to_lower(success)
   call test_strip_null(success)
 
+  call test_to_string(success)
+
 
 !-------------------------------------------------------------------------------
 ! check for any failed tests
@@ -117,6 +119,29 @@ contains
     str = strip_null(str)
     call assert(trim(str) .eq. trim(expected_str), "strip_null failed", success)
   end subroutine test_strip_null
+
+  subroutine test_to_string(success)
+    implicit none
+    logical, intent(inout) :: success
+    integer :: int_val
+    real :: real_val
+    character(len=20) :: str
+
+    int_val = 42
+    str = to_string(int_val)
+    call assert(trim(str) .eq. "42", "to_string failed for integer", success)
+
+    real_val = 3.14
+    str = to_string(real_val)
+    call assert(trim(str) .eq. "3.140000", "to_string failed for real", success)
+
+    ! test precision for real numbers
+    real_val = 1.23456789
+    str = to_string(real_val, 3)
+    call assert(trim(str) .eq. "1.235", "to_string failed for real with precision", &
+         success)
+
+  end subroutine test_to_string
 
 !###############################################################################
 
