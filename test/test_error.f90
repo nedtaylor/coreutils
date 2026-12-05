@@ -1,4 +1,5 @@
 program test_error
+  use, intrinsic :: iso_fortran_env, only: error_unit
   use coreutils__error
   implicit none
 
@@ -21,7 +22,7 @@ program test_error
   if(success)then
      write(*,*) 'test_error passed all tests'
   else
-     write(0,*) 'test_error failed one or more tests'
+     write(error_unit,*) 'test_error failed one or more tests'
      stop 1
   end if
 

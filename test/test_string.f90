@@ -1,4 +1,5 @@
 program test_string
+  use, intrinsic :: iso_fortran_env, only: error_unit
   use coreutils__string
   implicit none
 
@@ -39,7 +40,7 @@ program test_string
   if(success)then
      write(*,*) 'test_string passed all tests'
   else
-     write(0,*) 'test_string failed one or more tests'
+     write(error_unit,*) 'test_string failed one or more tests'
      stop 1
   end if
 
@@ -53,9 +54,9 @@ contains
     character(*), intent(in) :: expected
 
     if(actual .ne. expected) then
-       write(0,*) "Error: Strings are not equal."
-       write(0,*) "Actual: ", actual
-       write(0,*) "Expected: ", expected
+       write(error_unit,*) "Error: Strings are not equal."
+       write(error_unit,*) "Actual: ", actual
+       write(error_unit,*) "Expected: ", expected
        success = .false.
     end if
   end subroutine check_strings
@@ -72,11 +73,11 @@ contains
     actual = Icount(full_line, tmpchar)
 
     if(actual .ne. expected) then
-       write(0,*) "Error: Word counts are not equal."
-       write(0,*) "Line: ", full_line
-       write(0,*) "Char: ", tmpchar
-       write(0,*) "Actual: ", actual
-       write(0,*) "Expected: ", expected
+       write(error_unit,*) "Error: Word counts are not equal."
+       write(error_unit,*) "Line: ", full_line
+       write(error_unit,*) "Char: ", tmpchar
+       write(error_unit,*) "Actual: ", actual
+       write(error_unit,*) "Expected: ", expected
        success = .false.
     end if
   end subroutine test_icount
@@ -125,7 +126,7 @@ contains
     character(len=*), intent(in) :: message
     logical, intent(inout) :: success
     if (.not. condition) then
-       write(0,*) "Test failed: ", message
+       write(error_unit,*) "Test failed: ", message
        success = .false.
     end if
   end subroutine assert

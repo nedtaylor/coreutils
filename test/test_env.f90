@@ -1,4 +1,5 @@
 program test_env
+  use, intrinsic :: iso_fortran_env, only: error_unit
   use, intrinsic :: iso_c_binding, only: c_char, c_int, c_null_char
   use coreutils, only: get_env_int
   implicit none
@@ -55,7 +56,7 @@ program test_env
   if(success) then
      write(*, *) 'test_env passed all tests'
   else
-     write(0, *) 'test_env failed one or more tests'
+     write(error_unit, *) 'test_env failed one or more tests'
      stop 1
   end if
 
@@ -67,9 +68,9 @@ contains
     integer, intent(in) :: actual, expected
 
     if(actual /= expected) then
-       write(0, *) 'Error: ', trim(label), ' mismatch.'
-       write(0, *) 'Actual: ', actual
-       write(0, *) 'Expected: ', expected
+       write(error_unit, *) 'Error: ', trim(label), ' mismatch.'
+       write(error_unit, *) 'Actual: ', actual
+       write(error_unit, *) 'Expected: ', expected
        success = .false.
     end if
   end subroutine check
@@ -83,7 +84,7 @@ contains
 
     rc = c_setenv(trim(var_name) // c_null_char, trim(value) // c_null_char, 1_c_int)
     if(rc /= 0) then
-       write(0, *) 'Error: could not set ', trim(var_name)
+       write(error_unit, *) 'Error: could not set ', trim(var_name)
        stop 1
     end if
   end subroutine set_env
@@ -94,7 +95,7 @@ contains
 
     rc = c_unsetenv(trim(var_name) // c_null_char)
     if(rc /= 0) then
-       write(0, *) 'Error: could not unset ', trim(var_name)
+       write(error_unit, *) 'Error: could not unset ', trim(var_name)
        stop 1
     end if
   end subroutine unset_env
