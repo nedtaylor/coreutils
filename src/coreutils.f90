@@ -24,6 +24,8 @@ module coreutils
 
   use coreutils__env, only: get_env_int
 
+  use coreutils__convert, only: encode_real32, decode_real32
+
   implicit none
 
   public
