@@ -10,6 +10,11 @@ program test_convert
        huge(1.0_real32), tiny(1.0_real32) ]
 
   do i = 1, size(values)
+     call check_real('default integer round-trip', &
+          decode_real32(encode_real32(values(i))), values(i))
+  end do
+
+  do i = 1, size(values)
      call check_real('int32 round-trip', &
           decode_real32(encode_real32(values(i), 0_int32)), values(i))
      call check_real('int64 round-trip', &

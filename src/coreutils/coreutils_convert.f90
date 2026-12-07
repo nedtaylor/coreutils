@@ -16,6 +16,7 @@ module coreutils__convert
     !!
     !! `storage` selects the returned integer kind and supplies the mold used
     !! by `transfer`; its value is otherwise ignored.
+    module procedure encode_real32_int
     module procedure encode_real32_int32
     module procedure encode_real32_int64
   end interface encode_real32
@@ -31,6 +32,16 @@ module coreutils__convert
 contains
 
 !###############################################################################
+  pure integer function encode_real32_int(value) result(bits)
+    !! Encode a `real32` as an `int` bit pattern (i.e. default integer compiled).
+    implicit none
+
+    ! Arguments
+    real(real32), intent(in) :: value
+    !! Value to encode
+    bits = transfer(value, 1)
+  end function encode_real32_int
+!-------------------------------------------------------------------------------
   pure integer(int32) function encode_real32_int32(value, storage) result(bits)
     !! Encode a `real32` as an `int32` bit pattern.
     implicit none
@@ -44,10 +55,7 @@ contains
     bits = transfer(value, storage)
 
   end function encode_real32_int32
-!###############################################################################
-
-
-!###############################################################################
+!-------------------------------------------------------------------------------
   pure integer(int64) function encode_real32_int64(value, storage) result(bits)
     !! Encode a `real32` as an `int64` bit pattern.
     !!
@@ -84,10 +92,7 @@ contains
     value = transfer(bits, 0.0_real32)
 
   end function decode_real32_int32
-!###############################################################################
-
-
-!###############################################################################
+!-------------------------------------------------------------------------------
   pure real(real32) function decode_real32_int64(bits) result(value)
     !! Decode an `int64` bit pattern into a `real32`.
     !!
