@@ -12,7 +12,8 @@ contains
 
 !###############################################################################
   function box_muller(n, m) result(normal)
-    !! Generate matrix of standard normal random numbers.
+    !! Generate matrix of standard normal random numbers using the Box-Muller
+    !! consine branch
     implicit none
 
     ! Arguments
@@ -22,7 +23,8 @@ contains
     !! Output matrix of standard normal random numbers.
 
     ! Local variables
-    real(real32) :: u1(n*m), u2(n*m)
+    real(real32), target :: u1(n*m)
+    real(real32) :: u2(n*m)
     !! Flat, contiguous scratch arrays for uniform random numbers.
     real(real32), parameter :: twopi = 2.0 * pi
     real(real32), parameter :: negtwo = -2.0_real32
