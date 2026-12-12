@@ -16,6 +16,8 @@ module coreutils
 
   use coreutils__linalg, only: cross, inverse_3x3
 
+  use coreutils__random, only: box_muller
+
   use coreutils__geom, only: get_distance, get_angle, get_dihedral_angle, &
        get_improper_dihedral_angle
 
@@ -23,6 +25,8 @@ module coreutils
        suppress_warnings
 
   use coreutils__env, only: get_env_int
+
+  use coreutils__convert, only: encode_real32, decode_real32
 
   implicit none
 
