@@ -2,7 +2,8 @@
 [![Latest Release](https://img.shields.io/github/v/release/nedtaylor/coreutils?sort=semver)](https://github.com/nedtaylor/coreutils/releases "View on GitHub")
 [![FPM](https://img.shields.io/badge/fpm-0.12--0.14-purple)](https://github.com/fortran-lang/fpm "View Fortran Package Manager")
 [![GCC](https://img.shields.io/badge/gcc-15--16-green)](https://gcc.gnu.org/ "View GCC")
-[![Flang](https://img.shields.io/badge/flang-22-blue)](https://flang.llvm.org/ "View Flang")
+[![Flang](https://img.shields.io/badge/flang-22--23-14576f)](https://flang.llvm.org/ "View Flang")
+[![ifx](https://img.shields.io/badge/ifx-2025--2026-06244d)](https://www.intel.com/content/www/us/en/developer/tools/oneapi/fortran-compiler.html "View ifx")
 
 # coreutils
 
