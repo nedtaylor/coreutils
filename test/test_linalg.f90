@@ -2,7 +2,6 @@ program test_linalg
   use, intrinsic :: iso_fortran_env, only: error_unit
   use coreutils, only: real32, pi, test_error_handling
   use coreutils__linalg
-  use coreutils__linalg
   implicit none
 
   logical :: success = .true.
@@ -84,44 +83,28 @@ contains
 
   subroutine assert_almost_equal_vector(actual, expected, tol, message, success)
     real(real32), dimension(:), intent(in) :: actual
-    real(real32), dimension(..), intent(in) :: expected
+    real(real32), dimension(:), intent(in) :: expected
     character(len=*), intent(in) :: message
     logical, intent(inout) :: success
     real(real32), intent(in) :: tol
 
-    select rank(expected)
-    rank(0)
-       if( any( abs(actual - expected) .gt. tol ) ) then
-          write(error_unit,*) "Test failed: ", message
-          success = .false.
-       end if
-    rank(1)
-       if( any( abs(actual - expected) .gt. tol ) ) then
-          write(error_unit,*) "Test failed: ", message
-          success = .false.
-       end if
-    end select
+    if( any( abs(actual - expected) .gt. tol ) ) then
+       write(error_unit,*) "Test failed: ", message
+       success = .false.
+    end if
   end subroutine assert_almost_equal_vector
 
   subroutine assert_almost_equal_matrix(actual, expected, tol, message, success)
     real(real32), dimension(:,:), intent(in) :: actual
-    real(real32), dimension(..), intent(in) :: expected
+    real(real32), dimension(:,:), intent(in) :: expected
     character(len=*), intent(in) :: message
     logical, intent(inout) :: success
     real(real32), intent(in) :: tol
 
-    select rank(expected)
-    rank(0)
-       if( any( abs(actual - expected) .gt. tol ) ) then
-          write(error_unit,*) "Test failed: ", message
-          success = .false.
-       end if
-    rank(2)
-       if( any( abs(actual - expected) .gt. tol ) ) then
-          write(error_unit,*) "Test failed: ", message
-          success = .false.
-       end if
-    end select
+    if( any( abs(actual - expected) .gt. tol ) ) then
+       write(error_unit,*) "Test failed: ", message
+       success = .false.
+    end if
   end subroutine assert_almost_equal_matrix
 
 end program test_linalg

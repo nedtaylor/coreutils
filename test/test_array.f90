@@ -156,7 +156,11 @@ contains
          all( abs(arr - expected_arr) .lt. 1.E-6), &
          'test_rset failed', success &
     )
+    deallocate(arr)
+    allocate(arr(5))
     arr = [1._real32, 2._real32, 2.00001_real32, 3._real32, 3._real32]
+    deallocate(expected_arr)
+    allocate(expected_arr(4))
     expected_arr = [1._real32, 2._real32, 2.00001_real32, 3._real32]
     call set(arr, tol=1.E-6)
     call assert( &
